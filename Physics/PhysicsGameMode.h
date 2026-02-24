@@ -7,13 +7,9 @@
 #include "PhysicsGameMode.generated.h"
 
 UCLASS(minimalapi)
-class APhysicsGameMode : public AGameModeBase
-{
+class APhysicsGameMode : public AGameModeBase {
 	GENERATED_BODY()
 
 public:
 	APhysicsGameMode();
 };
-
-
-

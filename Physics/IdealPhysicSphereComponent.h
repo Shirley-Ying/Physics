@@ -1,5 +1,4 @@
-﻿
-#pragma once
+﻿#pragma once
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
@@ -14,7 +13,6 @@ public:
 	UIdealPhysicSphereComponent();
 
 protected:
-
 	virtual void BeginPlay() override;
 
 public:
@@ -24,21 +22,19 @@ public:
 	// 起步速度
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FVector StartVelocity = FVector::ZeroVector;
-	
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool bRandomStart = true;
-	
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
 	FVector Velocity = FVector::ZeroVector;
 
 
 	bool TryMoveOneFrame(float DeltaTime, AActor* Owner, bool bSweep = true);
-	
+
 	void OnCollision();
 
 	FHitResult HitResult;
-
-
 
 
 	// bool IsCollisionDone = false;

@@ -8,25 +8,24 @@
 #include "PhysicsKeyDown.generated.h"
 
 UCLASS()
-class PHYSICS_API APhysicsKeyDown : public AActor
-{
+class PHYSICS_API APhysicsKeyDown : public AActor {
 	GENERATED_BODY()
-	
-public:	
+
+public:
 	APhysicsKeyDown();
 
 protected:
 	virtual void BeginPlay() override;
 
-public:	
+public:
 	virtual void Tick(float DeltaTime) override;
 
 	void StartPush();
 	void ResetTimer();
 
 	UPROPERTY(BlueprintReadOnly, EditInstanceOnly)
-	FKey DownKey = FKey("1"); 
-	
+	FKey DownKey = FKey("1");
+
 	UPROPERTY(BlueprintReadOnly, EditInstanceOnly)
 	AActor* PushActor = nullptr;
 
@@ -37,16 +36,16 @@ public:
 	float PushForceSize = 10000.f;
 
 	UPROPERTY(BlueprintReadWrite, EditInstanceOnly)
-	FVector ForceDirection = FVector(1,0,0);
+	FVector ForceDirection = FVector(1, 0, 0);
 
 	UPROPERTY(BlueprintReadWrite)
 	USceneComponent* TransComponent = nullptr;
 
 	UPROPERTY(BlueprintReadOnly, EditInstanceOnly)
 	bool bUseAccel = true;
+
 private:
 	bool bPushed = false;
-	
+
 	FTimerHandle PushHandle;
-	
 };
